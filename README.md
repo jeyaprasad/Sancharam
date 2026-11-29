@@ -1,21 +1,4 @@
 <div align="center">
-  # Sancharam (சஞ்சாரம்)
-  ### Smart Travel Companion & Cultural Discovery Platform for Tamil Nadu
-
-  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-  [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](#)
-  [![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](#)
-  [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](#)
-  [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](#)
-
-  <p align="center">
-    A modern web companion designed to celebrate Tamil Nadu’s living heritage, temple architecture, diverse landscapes, and smart travel essentials.
-  </p>
-
-</div>
-
----
-
 ## 📌 Overview
 
 **Sancharam** is an interactive, responsive travel application crafted for travelers exploring the rich culture and geography of Tamil Nadu. It seamlessly integrates destination exploration and itinerary planning with authentic historical storytelling and essential traveler utility tools.
