@@ -58,7 +58,7 @@ p,li{
     position: relative;
     height: 95vh;
     min-height: 620px;
-    background: linear-gradient(rgba(24, 16, 11, 0.45), rgba(12, 8, 5, 0.65)), url("../../assets/images/background.png");
+    background: linear-gradient(rgba(24, 16, 11, 0.45), rgba(12, 8, 5, 0.65)), url("../images/background.png");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -589,7 +589,7 @@ button {
     margin-top: 1em;
     padding: 1rem;
     color: #f4f4f4;
-    background: url("../../assets/images/contact.png");
+    background: url("../images/contact.png");
     box-shadow: 5px 0px 20px 0px rgba(0, 0, 0, 0.274)
 }
 

@@ -44,9 +44,8 @@ document.getElementById("login-form").addEventListener("submit", function(event)
     const password = document.getElementById("password").value;
     
     if (email === "demo@sancharam.com" && password === "demo123") {
-        // Direct seamless redirect to code-base/html/home.html
-        const target = window.location.pathname.includes("/code-base/html/") ? "home.html" : "code-base/html/home.html";
-        window.location.href = target;
+        // Direct seamless redirect to home.html
+        window.location.href = "../home.html";
     } else {
         let errBox = document.getElementById("login-error-msg");
         if (!errBox) {
@@ -61,6 +60,5 @@ document.getElementById("login-form").addEventListener("submit", function(event)
 
 document.getElementById("register-form").addEventListener("submit", function(event) {
     event.preventDefault();
-    const target = window.location.pathname.includes("/code-base/html/") ? "home.html" : "code-base/html/home.html";
-    window.location.href = target;
+    window.location.href = "../home.html";
 });

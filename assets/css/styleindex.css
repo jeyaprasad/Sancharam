@@ -2,8 +2,8 @@
 
 @font-face {
     font-family: 'BAMINI-Tamil23';
-    src: url('../../assets/fonts/Bamini_Tamil_23.ttf') format('truetype'),
-         url('/assets/fonts/Bamini_Tamil_23.ttf') format('truetype');
+    src: url('../fonts/Bamini_Tamil_23.ttf') format('truetype'),
+         url('../fonts/Bamini_Tamil_23.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;

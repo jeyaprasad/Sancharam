@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <link rel="icon" type="image/png" href="../../assets/logo/favicon.png">
-    <link rel="shortcut icon" href="../../favicon.ico">
+      <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+    <link rel="shortcut icon" href="../favicon.ico">
     <title>Traveler Profile & Bookings | Sancharam</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../css/sancharam-theme.css">
+  <link rel="stylesheet" href="../assets/css/sancharam-theme.css">
   <style>
     /* ==========================================================================
        SANCHARAM TRAVELER PROFILE & BOOKINGS HUB
@@ -720,12 +720,12 @@
   <!-- ================= NAVBAR ================= -->
   <nav class="navbar" id="main-nav">
     <div class="container nav-wrapper">
-        <a href="home.html" class="brand" title="Sancharam">
-            <img src="../../assets/logo/logo-white-transparent.png" alt="Sancharam Logo" class="brand-logo" onerror="this.src='../../assets/logo/logo.png'">
+        <a href="../home.html" class="brand" title="Sancharam">
+            <img src="../assets/logo/logo-white-transparent.png" alt="Sancharam Logo" class="brand-logo" onerror="this.src='../assets/logo/logo.png'">
         </a>
 
         <ul class="nav-links">
-            <li><a href="home.html" class="nav-link">Home</a></li>
+            <li><a href="../home.html" class="nav-link">Home</a></li>
             <li><a href="explore.html" class="nav-link">Explore</a></li>
             <li><a href="bookings.html" class="nav-link">Bookings</a></li>
             <li><a href="features.html" class="nav-link">Features</a></li>
@@ -783,7 +783,7 @@
           
           <div class="profile-avatar-row">
             <div class="profile-avatar-wrap">
-              <img src="../../assets/images/user1.jpg" alt="Traveler Avatar" class="profile-avatar" id="dispAvatar">
+              <img src="../assets/images/user1.jpg" alt="Traveler Avatar" class="profile-avatar" id="dispAvatar">
               <span class="avatar-badge" title="Verified Sancharam Traveler"><i class="fas fa-check"></i></span>
             </div>
 
@@ -1162,7 +1162,7 @@
     <div class="container">
         <div class="footer-top">
             <div class="footer-brand">
-                <img src="../../assets/logo/logo-white-transparent.png" alt="Sancharam Logo" class="brand-logo" onerror="this.src='../../assets/logo/logo.png'">
+                <img src="../assets/logo/logo-white-transparent.png" alt="Sancharam Logo" class="brand-logo" onerror="this.src='../assets/logo/logo.png'">
                 <p>Sancharam is your smart travel companion dedicated to celebrating the living heritage, natural wonders, and vibrant spirit of Tamil Nadu.</p>
                 <div class="social-links">
                     <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -1196,7 +1196,7 @@
     </div>
   </footer>
 
-  <script src="../js/sancharam-theme.js"></script>
+  <script src="../assets/js/sancharam-theme.js"></script>
   <script>
     // ==========================================================================
     // SANCHARAM PROFILE & BOOKINGS ENGINE
@@ -1214,7 +1214,7 @@
       native: "Chennai, Tamil Nadu",
       languages: "Tamil, English, Hindi",
       interests: "Cultural Tours, Temple Architecture, Street Food, Hill Station Trekking",
-      avatar: "../../../assets/images/user1.jpg"
+      avatar: "../../assets/images/user1.jpg"
     };
 
     const INITIAL_DEMO_TRIPS = [
@@ -1254,7 +1254,7 @@
         if (u) {
           const parsed = JSON.parse(u);
           if (parsed && (typeof parsed.avatar !== 'string' || parsed.avatar.includes('unsplash.com') || !parsed.avatar)) {
-            parsed.avatar = '../../../assets/images/user1.jpg';
+            parsed.avatar = '../../assets/images/user1.jpg';
             localStorage.setItem('sancharam_active_user', JSON.stringify(parsed));
           }
           return parsed;
