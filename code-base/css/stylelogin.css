@@ -1,0 +1,213 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* General Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #0f0c29;
+    overflow: hidden;
+}
+
+/* Background Video & Overlay */
+.background-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(15, 12, 41, 0.7), rgba(48, 43, 99, 0.5), rgba(36, 36, 62, 0.7));
+    z-index: -1;
+}
+
+/* Form Container (Solid Elegant Card - No Glassmorphism) */
+.container {
+    background: #0B132B;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(0, 0, 0, 0.4);
+    border-radius: 24px;
+    padding: 42px 38px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    color: #FFFFFF;
+    position: relative;
+}
+
+/* Form Entrance Animation */
+.form-box {
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo */
+.logo {
+    width: 220px;
+    max-width: 80%;
+    height: auto;
+    display: block;
+    margin: 0 auto 18px;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.04);
+}
+
+/* Typography */
+h2 {
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    line-height: 1.4;
+    color: #F8FAFC;
+}
+
+.highlight {
+    background: linear-gradient(135deg, #ffcc00, #ff5722);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* Input Fields */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input-group {
+    position: relative;
+}
+
+input {
+    width: 100%;
+    padding: 15px 18px;
+    background: #1C2541;
+    border: 1.5px solid #2D3A5F;
+    border-radius: 12px;
+    font-size: 15px;
+    color: #FFFFFF;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+input::placeholder {
+    color: #94A3B8;
+}
+
+input:focus {
+    background: #232E4E;
+    border-color: #E63946;
+    box-shadow: 0 0 16px rgba(230, 57, 70, 0.3);
+}
+
+/* Password Visibility Toggle */
+.password-container {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    transition: color 0.3s, transform 0.2s;
+    user-select: none;
+}
+
+.toggle-password:hover {
+    color: #fff;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 20px rgba(255, 87, 34, 0.35);
+    font-family: inherit;
+    text-transform: uppercase;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(255, 87, 34, 0.5);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 5px 15px rgba(255, 87, 34, 0.4);
+}
+
+/* Footer Links */
+p {
+    margin-top: 25px;
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+p a {
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+p a:hover {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 204, 0, 0.6);
+}
+
+/* Hidden Class */
+.hidden {
+    display: none !important;
+}

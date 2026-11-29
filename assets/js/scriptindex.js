@@ -1,68 +1,63 @@
-const textElement = document.getElementById('typing-text');
-const textArray = ["Welcome to Sancharam", "Welcome to சஞ்சாரம"];
-let textIndex = 0;
-let charIndex = 0;
-let typingSpeed = 150;
-let erasingSpeed = 100;
-let delayBetween = 1500;
-
-function type() {
-    if (charIndex < textArray[textIndex].length) {
-        textElement.innerHTML += textArray[textIndex].charAt(charIndex);
-        charIndex++;
-        setTimeout(type, typingSpeed);
-    } else {
-        setTimeout(erase, delayBetween);
-    }
-}
-
-function erase() {
-    if (charIndex > 0) {
-        textElement.innerHTML = textArray[textIndex].substring(0, charIndex - 1);
-        charIndex--;
-        setTimeout(erase, erasingSpeed);
-    } else {
-        textIndex = (textIndex + 1) % textArray.length;
-        setTimeout(type, typingSpeed);
-    }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    setTimeout(type, typingSpeed);
-});
-
-// ✅ Automatic Slideshow
-let slideIndex = 0;
-const slides = document.querySelectorAll('.slide');
-
-function showSlides() {
-    slides.forEach((slide, index) => {
-        slide.style.opacity = "0";
-    });
-    slides[slideIndex].style.opacity = "1";
-
-    slideIndex = (slideIndex + 1) % slides.length;
-    setTimeout(showSlides, 5000); // Change every 5 seconds
-}
-
-showSlides();
-
-const images = [
-    'chettinad.jpg',
-    'chennai.jpg',
-    'tranquebar_fort.jpg',
-    'ooty.jpg',
-    'hogenakkal.jpg',
-    'velankanni.jpg'
+// Destination Information for Slideshow
+const destinations = [
+    { name: "Gangaikonda Cholapuram • Ariyalur", district: "Ariyalur" },
+    { name: "Hogenakkal Waterfalls • Dharmapuri", district: "Dharmapuri" },
+    { name: "Kolli Hills • 70 Hairpin Bends", district: "Namakkal" },
+    { name: "Ooty & Nilgiri Mountains • Nilgiris", district: "Nilgiris" },
+    { name: "Thiruchendur Murugan Kovil • Seaside Shrine", district: "Thoothukudi" },
+    { name: "Velankanni Basilica • Nagapattinam", district: "Nagapattinam" }
 ];
 
-let currentIndex = 0;
-const body = document.body;
+let slideIndex = 0;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.slide-dots .dot');
+const locationText = document.getElementById('slideLocationText');
+const locationBadge = document.getElementById('liveLocationBadge');
 
-function changeBackground() {
-    body.style.background = `url('${images[currentIndex]}') no-repeat center center/cover`;
-    currentIndex = (currentIndex + 1) % images.length;
+let slideshowTimer = null;
+
+function renderSlide(index) {
+    slides.forEach((slide, i) => {
+        if (i === index) {
+            slide.classList.add('active');
+            slide.style.opacity = "1";
+        } else {
+            slide.classList.remove('active');
+            slide.style.opacity = "0";
+        }
+    });
+
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+    });
+
+    if (locationText && destinations[index]) {
+        if (locationBadge) locationBadge.style.opacity = "0.4";
+        setTimeout(() => {
+            locationText.innerHTML = destinations[index].name;
+            if (locationBadge) locationBadge.style.opacity = "1";
+        }, 300);
+    }
 }
 
-setInterval(changeBackground, 4000); // Change background every 4 seconds
-changeBackground(); // Initialize first image
+function nextSlide() {
+    slideIndex = (slideIndex + 1) % slides.length;
+    renderSlide(slideIndex);
+}
+
+function startSlideshow() {
+    if (slideshowTimer) clearInterval(slideshowTimer);
+    slideshowTimer = setInterval(nextSlide, 5000);
+}
+
+function jumpToSlide(index) {
+    slideIndex = index;
+    renderSlide(slideIndex);
+    startSlideshow(); // reset timer
+}
+
+// Initialize on page load
+if (slides.length > 0) {
+    renderSlide(0);
+    startSlideshow();
+}

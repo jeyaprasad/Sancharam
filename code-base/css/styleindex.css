@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@300;400;600&display=swap');
+
+@font-face {
+    font-family: 'BAMINI-Tamil23';
+    src: url('../../assets/fonts/Bamini_Tamil_23.ttf') format('truetype'),
+         url('/assets/fonts/Bamini_Tamil_23.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Noto Sans Tamil', sans-serif;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: black;
+}
+
+/* Fullscreen Slideshow */
+.slideshow-container {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    opacity: 0;
+    transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* Dark Overlay for Readability */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.72) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    z-index: 2;
+}
+
+/* Top-Left Brand Logo (Non-clickable, enlarged) */
+.top-left-logo {
+    position: absolute;
+    top: 22px;
+    left: 26px;
+    z-index: 10;
+    display: inline-block;
+    cursor: default;
+    user-select: none;
+    pointer-events: none;
+}
+
+.top-left-logo img {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.7));
+}
+
+/* Compact Floating Live Location Indicator in Right-Side Bottom Corner */
+.live-location-badge {
+    position: absolute;
+    bottom: 20px;
+    right: 24px;
+    top: auto;
+    left: auto;
+    z-index: 10;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #F8FAFC;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    transition: opacity 0.5s ease;
+}
+
+.live-location-badge i {
+    color: #E63946;
+    font-size: 1.2rem;
+}
+
+/* Welcome Title (Bigger font size & Balanced Bamini Tamil styling) */
+h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.bamini-tamil {
+    font-family: 'BAMINI-Tamil23', sans-serif !important;
+}
+
+h1 .bamini-tamil {
+    font-size: 5.5rem !important;
+    letter-spacing: 0.02em;
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* Tagline */
+.tagline {
+    font-size: 2.3rem !important;
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 26px;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+    line-height: 1.6;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+/* Feature Highlights Pills */
+.feature-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.feature-pills .pill {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #F1F5F9;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.feature-pills .pill i {
+    color: #F59E0B;
+}
+
+/* Classic Compact Next Button */
+.next-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 32px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #FF6B00 0%, #FF8800 100%);
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 18px rgba(255, 107, 0, 0.45);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+}
+
+.next-button:hover {
+    background: linear-gradient(135deg, #FF8800 0%, #FFA000 100%);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(255, 107, 0, 0.6);
+}
+
+/* Slide Dots */
+.slide-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.slide-dots .dot {
+    width: 28px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.slide-dots .dot.active {
+    background: #FF6B00;
+    width: 44px;
+}
+
+/* Tamil Slogan at Bottom */
+.tamil-bottom {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-weight: 400;
+    font-size: 2.0rem !important;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    padding: 8px 26px;
+    border-radius: 10px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
