@@ -1,4 +1,4 @@
-<div align="center">
+
 ## 📌 Overview
 
 **Sancharam** is an interactive, responsive travel application crafted for travelers exploring the rich culture and geography of Tamil Nadu. It seamlessly integrates destination exploration and itinerary planning with authentic historical storytelling and essential traveler utility tools.
