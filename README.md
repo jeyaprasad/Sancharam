@@ -1,7 +1,4 @@
 <div align="center">
-
-  <img src="assets/logos/logo-transparent.png" alt="Sancharam Logo" width="160" />
-
   # Sancharam (சஞ்சாரம்)
   ### Smart Travel Companion & Cultural Discovery Platform for Tamil Nadu
 
